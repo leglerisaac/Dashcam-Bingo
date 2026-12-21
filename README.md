@@ -3,12 +3,12 @@
 A lightweight, mobile-friendly bingo game for watching dashcam footage. No build tools or backend are required.
 
 ## Play
-Open `index.html` in any modern browser (the hosted build also uses the identical file in `dist/index.html`).
+Open `index.html` in any modern browser (no server is needed).
 Tap a square when you see that scenario. Complete any full row, column, or diagonal to win.
 New Card shuffles the pool; Reset Marks clears the same card. Your pool and current card are stored locally in your browser.
 
 ## Scenario pool
-The initial pool contains Isaac's four phrases, enough for a 2×2 card.
+The initial pool contains Isaac's 19 phrases, enough for a 4×4 card. Five more unique phrases are needed for classic 5×5 bingo.
 Use **Edit squares** inside the game to add your own unique scenarios, one per line.
 - 2×2: 4 phrases
 - 3×3: 8 phrases and a free center
