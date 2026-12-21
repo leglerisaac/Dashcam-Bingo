@@ -8,7 +8,7 @@ Tap a square when you see that scenario. Complete any full row, column, or diago
 New Card shuffles the pool; Reset Marks clears the same card. Your pool and current card are stored locally in your browser.
 
 ## Scenario pool
-The initial pool contains Isaac's 19 phrases, enough for a 4×4 card. Five more unique phrases are needed for classic 5×5 bingo.
+The initial pool contains Isaac's 29 phrases, enough for classic 5×5 bingo with a free space. Five extra phrases allow the game to vary between cards.
 Use **Edit squares** inside the game to add your own unique scenarios, one per line.
 - 2×2: 4 phrases
 - 3×3: 8 phrases and a free center
