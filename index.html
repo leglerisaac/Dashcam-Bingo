@@ -9,25 +9,27 @@
 <style>
 :root{color-scheme:dark;--bg:#101417;--panel:#181e22;--panel2:#20282d;--line:#343e45;--muted:#9aa8b0;--ink:#f3f5f6;--yellow:#f5c842;--yellow-d:#322b16;--green:#8de3b1;--radius:18px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#263238 0,transparent 48%),var(--bg);color:var(--ink)}button,textarea,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed}button:focus-visible,textarea:focus-visible{outline:3px solid #a7c6ff;outline-offset:3px}button{touch-action:manipulation}button:not(:disabled):active{transform:translateY(1px)}[hidden]{display:none!important}
-.shell{max-width:1120px;margin:auto;padding:0 28px 32px}.topbar{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}.brand{display:flex;align-items:center;gap:13px}.camera{width:44px;height:35px;border:2px solid var(--yellow);border-radius:9px;position:relative;display:grid;place-items:center;color:var(--yellow);flex-shrink:0}.camera:before{content:"";width:15px;height:15px;border:2px solid currentColor;border-radius:50%;box-shadow:inset 0 0 0 3px var(--bg)}.camera:after{content:"";height:5px;width:5px;border-radius:50%;background:currentColor;position:absolute;right:5px;top:5px}.brand-name{font-size:1.18rem;font-weight:850;letter-spacing:-.045em}.rec{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.78rem;letter-spacing:.1em;font-weight:700}.rec-dot{width:8px;height:8px;background:#f46d59;border-radius:50%;box-shadow:0 0 0 3px #f46d5920}.roadline{height:6px;width:100%;background:repeating-linear-gradient(90deg,var(--yellow) 0 32px,transparent 32px 59px);opacity:.7;margin-top:4px}
+.shell{max-width:1120px;margin:auto;padding:0 28px 32px}.topbar{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}.brand{display:flex;align-items:center;gap:13px}.camera{width:44px;height:35px;border:2px solid var(--yellow);border-radius:9px;position:relative;display:grid;place-items:center;color:var(--yellow);flex-shrink:0}.camera:before{content:"";width:15px;height:15px;border:2px solid currentColor;border-radius:50%;box-shadow:inset 0 0 0 3px var(--bg)}.camera:after{content:"";height:5px;width:5px;border-radius:50%;background:currentColor;position:absolute;right:5px;top:5px}.brand-name{font-size:1.18rem;font-weight:850;letter-spacing:-.045em}.rec{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.78rem;letter-spacing:.1em;font-weight:700}.rec-dot{width:8px;height:8px;background:#f46d59;border-radius:50%;box-shadow:0 0 0 3px #f46d5920}.mode-switch{display:flex;gap:7px;border:1px solid var(--line);background:#151b1e;padding:5px;border-radius:12px;width:max-content;max-width:100%;margin-top:23px}.mode-switch button{border:1px solid transparent;background:transparent;color:var(--muted);font-weight:750;font-size:.91rem;padding:10px 15px;border-radius:8px;min-height:42px}.mode-switch button[aria-pressed="true"]{background:var(--yellow-d);border-color:var(--yellow);color:var(--yellow)}.mode-switch button:hover{color:var(--ink)}.empty-board{min-height:300px;border:1px dashed #4b5b63;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 20px;gap:14px;background:#12191d}.empty-board h3{font-size:1.4rem;letter-spacing:-.04em;margin:0}.empty-board p{color:var(--muted);max-width:360px;font-size:.95rem;line-height:1.55;margin:0}.empty-board .action{margin-top:6px;min-width:160px}.roadline{height:6px;width:100%;background:repeating-linear-gradient(90deg,var(--yellow) 0 32px,transparent 32px 59px);opacity:.7;margin-top:4px}
 .hero{padding:38px 0 26px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}.eyebrow{color:var(--yellow);font-weight:750;font-size:.8rem;letter-spacing:.14em;margin:0 0 9px;text-transform:uppercase}.hero h1{font-size:clamp(2.9rem,6vw,4.7rem);letter-spacing:-.075em;line-height:.92;margin:0;font-weight:900}.hero h1 span{color:var(--yellow)}.hero p{color:var(--muted);margin:15px 0 0;line-height:1.5}.layout{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:20px;align-items:start}.game{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:21px;min-width:0;box-shadow:0 16px 40px #0002}.section-head{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:16px}.section-head h2{font-size:1.1rem;margin:0;letter-spacing:-.025em}.count{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.board{display:grid;gap:8px;grid-template-columns:repeat(var(--size),minmax(0,1fr));}.tile{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:0;background:linear-gradient(150deg,#262f35 0,#20282d 82%);color:var(--ink);border:1px solid #415058;border-radius:12px;padding:14px 11px;aspect-ratio:1.12;line-height:1.25;font-weight:730;font-size:clamp(.9rem,1.6vw,1.16rem);overflow-wrap:anywhere;transition:background .15s,border-color .15s,box-shadow .15s;color:var(--ink)}.tile[data-size="2"]{font-size:clamp(1.16rem,3vw,1.95rem);aspect-ratio:1.6;border-radius:14px;padding:24px;letter-spacing:-.035em}.tile[data-size="3"]{font-size:clamp(1rem,2.2vw,1.4rem)}.tile[data-size="5"]{font-size:clamp(.84rem,1.2vw,.98rem);aspect-ratio:.96;padding:12px 7px}.tile[data-size="4"]{font-size:clamp(.86rem,1.4vw,1.08rem)}.tile:not(.free):hover{border-color:var(--yellow);box-shadow:0 0 0 1px #f5c84233}.tile:before{content:"";position:absolute;top:8px;left:8px;width:9px;height:9px;border-top:1px solid #6b7b84;border-left:1px solid #6b7b84;border-top-left-radius:3px}.tile:after{content:"";position:absolute;bottom:8px;right:8px;width:9px;height:9px;border-bottom:1px solid #6b7b84;border-right:1px solid #6b7b84;border-bottom-right-radius:3px}.tile.marked{background:var(--yellow);border-color:var(--yellow);color:#18180e;box-shadow:inset 0 -3px 0 #a78932}.tile.marked:before{content:"✓";width:19px;height:19px;color:#24210f;border:0;line-height:1;font-weight:900;font-size:1.15rem}.tile.marked:after{border-color:#66561b}.tile.winning{background:var(--green);border-color:var(--green);color:#11241c;box-shadow:inset 0 -3px 0 #4a936d}.tile.free{cursor:default}.tile.free.marked{background:#3a3220;color:var(--yellow);border:1px dashed #b49a44;box-shadow:none}.tile.free.marked.winning{background:var(--green);color:#11241c;border:1px solid var(--green)}.tile.free:before{content:"★";color:inherit}.status{min-height:70px;display:flex;align-items:center;gap:13px;padding:15px 0 0}.status-icon{width:30px;height:30px;border-radius:50%;background:#293239;color:var(--muted);display:grid;place-items:center;font-weight:800;flex-shrink:0}.status-icon.win{background:#8de3b125;color:var(--green)}.status strong{display:block;font-size:.97rem}.status small{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}.status.win strong{color:var(--green)}.status .undo{margin-left:auto;flex-shrink:0;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--yellow);padding:9px 12px;font-weight:750;font-size:.85rem}.status .undo:hover{border-color:var(--yellow)}.side{display:flex;flex-direction:column;gap:15px}.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:19px}.panel h2{font-size:1.08rem;letter-spacing:-.02em;margin:0 0 17px}.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:7px 0 10px}.size-btn{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:8px;font-weight:750;padding:10px 3px;font-size:.82rem;position:relative}.size-btn[aria-pressed="true"]{background:var(--yellow-d);border-color:var(--yellow);color:var(--yellow)}.size-btn:disabled{opacity:.35}.size-btn:not(:disabled):hover{color:var(--ink);border-color:var(--yellow)}.field-label{font-size:.85rem;font-weight:660;color:var(--muted)}.hint{font-size:.82rem;line-height:1.45;color:var(--muted);margin:0 0 17px}.actions{display:grid;gap:8px}.action{border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:12px 14px;font-size:.94rem;font-weight:750;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:45px}.action.primary{background:var(--yellow);color:#18180e;border-color:var(--yellow)}.action:hover{filter:brightness(1.12)}.action:disabled{opacity:.4;filter:none}.action .symbol{font-size:1.12rem;line-height:1}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 0 15px}.metric{padding:12px;border:1px solid var(--line);background:#11171b;border-radius:10px}.metric b{display:block;font-size:1.8rem;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.06em}.metric span{color:var(--muted);font-size:.77rem}.bar{height:8px;border-radius:6px;background:#323e44;overflow:hidden}.bar span{display:block;height:100%;border-radius:6px;background:var(--yellow);width:0;transition:width .2s}.pool-row{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:.9rem}.pool-row strong{font-size:1.15rem;font-variant-numeric:tabular-nums}.pool-panel .hint{margin:0 0 14px}.pool-panel .action{width:100%}.foot{color:var(--muted);font-size:.82rem;text-align:center;line-height:1.5;margin-top:28px}.foot span{color:var(--yellow)}
 dialog{padding:0;background:var(--panel);color:var(--ink);border:1px solid #49565d;border-radius:20px;width:min(520px,calc(100% - 28px));box-shadow:0 24px 80px #0009;max-height:90vh;overflow:auto}dialog::backdrop{background:#05080bc9;backdrop-filter:blur(4px)}.dialog-inner{padding:23px}.dialog-header{display:flex;justify-content:space-between;align-items:center;gap:20px}.dialog-header h2{font-size:1.45rem;letter-spacing:-.04em;margin:0}.close{border:1px solid var(--line);color:var(--ink);background:var(--panel2);height:36px;width:36px;border-radius:8px;font-size:1.5rem;line-height:1}.dialog-inner p{font-size:.93rem;color:var(--muted);line-height:1.45}.dialog-inner textarea{width:100%;min-height:232px;resize:vertical;padding:14px;border:1px solid #4a5a63;border-radius:10px;background:#10171b;color:var(--ink);font-size:1rem;line-height:1.65}.editor-info{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 20px;font-size:.84rem;color:var(--muted)}.editor-info strong{color:var(--yellow)}.dialog-actions{display:flex;gap:8px;justify-content:flex-end}.dialog-actions .primary{flex:1}.error{color:#ffb09d!important}.small{font-size:.82rem!important}.screen-reader{position:absolute;height:1px;width:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 @media(max-width:790px){.shell{padding:0 18px 24px}.layout{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.control-panel{grid-row:span 2}.hero{padding-top:30px}.tile[data-size="2"]{aspect-ratio:1.7}.tile[data-size="5"]{aspect-ratio:.95}}
-@media(max-width:470px){.shell{padding:0 12px 20px}.topbar{height:66px}.camera{width:38px;height:30px}.brand{gap:9px}.brand-name{font-size:1.05rem}.rec{font-size:.7rem}.hero{padding:25px 2px 20px}.hero h1{font-size:3.25rem}.hero p{font-size:.93rem;margin-top:11px}.game{padding:11px;border-radius:14px}.section-head{padding:3px 2px;margin-bottom:10px}.board{gap:5px}.tile{border-radius:8px}.tile[data-size="2"]{aspect-ratio:1.13;padding:16px;font-size:1.25rem}.tile[data-size="3"]{aspect-ratio:.92;font-size:.96rem;padding:10px 7px}.tile[data-size="4"],.tile[data-size="5"]{aspect-ratio:auto;min-height:111px;font-size:.84rem;padding:15px 4px}.tile:before{top:5px;left:5px;width:6px;height:6px}.tile:after{bottom:5px;right:5px;width:6px;height:6px}.tile.marked:before{font-size:.9rem}.status{padding:10px 2px 2px;min-height:61px}.panel{padding:15px;border-radius:14px}.side{display:flex;gap:10px}.layout{gap:12px}.panel h2{margin-bottom:12px}.actions{grid-template-columns:1fr 1fr}.stats{padding-bottom:12px}.foot{margin-top:20px}.dialog-inner{padding:18px}}
+@media(max-width:470px){.mode-switch{display:grid;grid-template-columns:1fr 1fr;width:100%;margin:16px 0 0}.mode-switch button{font-size:.82rem;padding:10px 6px}.empty-board{min-height:250px}.shell{padding:0 12px 20px}.topbar{height:66px}.camera{width:38px;height:30px}.brand{gap:9px}.brand-name{font-size:1.05rem}.rec{font-size:.7rem}.hero{padding:25px 2px 20px}.hero h1{font-size:3.25rem}.hero p{font-size:.93rem;margin-top:11px}.game{padding:11px;border-radius:14px}.section-head{padding:3px 2px;margin-bottom:10px}.board{gap:5px}.tile{border-radius:8px}.tile[data-size="2"]{aspect-ratio:1.13;padding:16px;font-size:1.25rem}.tile[data-size="3"]{aspect-ratio:.92;font-size:.96rem;padding:10px 7px}.tile[data-size="4"],.tile[data-size="5"]{aspect-ratio:auto;min-height:111px;font-size:.84rem;padding:15px 4px}.tile:before{top:5px;left:5px;width:6px;height:6px}.tile:after{bottom:5px;right:5px;width:6px;height:6px}.tile.marked:before{font-size:.9rem}.status{padding:10px 2px 2px;min-height:61px}.panel{padding:15px;border-radius:14px}.side{display:flex;gap:10px}.layout{gap:12px}.panel h2{margin-bottom:12px}.actions{grid-template-columns:1fr 1fr}.stats{padding-bottom:12px}.foot{margin-top:20px}.dialog-inner{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-@media print{html{color-scheme:light}body{background:#fff!important;color:#000}.shell{padding:0}.topbar,.side,.foot,.roadline,.status{display:none}.layout{display:block}.game{border:0;box-shadow:none;background:#fff}.hero{padding:8px 0}.eyebrow,.hero p{display:none}.hero h1,.hero h1 span{color:#000;font-size:2.5rem}.tile,.tile.marked,.tile.winning,.tile.free.marked{color:#000;background:#fff;border:1px solid #000;box-shadow:none}.tile.marked:before{color:#000}.tile:before,.tile:after{display:none}}
+@media print{html{color-scheme:light}body{background:#fff!important;color:#000}.shell{padding:0}.topbar,.side,.foot,.roadline,.mode-switch,.status{display:none}.layout{display:block}.game{border:0;box-shadow:none;background:#fff}.hero{padding:8px 0}.eyebrow,.hero p{display:none}.hero h1,.hero h1 span{color:#000;font-size:2.5rem}.tile,.tile.marked,.tile.winning,.tile.free.marked{color:#000;background:#fff;border:1px solid #000;box-shadow:none}.tile.marked:before{color:#000}.tile:before,.tile:after{display:none}}
 </style>
 </head>
 <body>
 <div class="shell">
-<header class="topbar"><div class="brand"><span class="camera" aria-hidden="true"></span><span class="brand-name">DASHCAM BINGO</span></div><div class="rec" aria-label="Dashcam viewing mode"><span class="rec-dot" aria-hidden="true"></span> WATCH MODE</div></header>
+<header class="topbar"><div class="brand"><span class="camera" aria-hidden="true"></span><span class="brand-name" id="brandName">DASHCAM BINGO</span></div><div class="rec" aria-label="Dashcam viewing mode"><span class="rec-dot" aria-hidden="true"></span> WATCH MODE</div></header>
 <div class="roadline" aria-hidden="true"></div>
 <main>
-<div class="hero"><div><h1>DASHCAM <span>BINGO.</span></h1><p>Watch the clips. Spot the chaos. Mark your squares.</p></div></div>
+<div class="mode-switch" role="group" aria-label="Game mode"><button type="button" id="dashcamMode" aria-pressed="true">Dashcam Bingo</button><button type="button" id="customerMode" aria-pressed="false">Customer States Bingo</button></div>
+<div class="hero"><div><h1><span id="heroMode" style="color:var(--ink)">DASHCAM</span> <span>BINGO.</span></h1><p id="heroDescription">Watch the clips. Spot the chaos. Mark your squares.</p></div></div>
 <div class="layout">
 <section class="game" aria-labelledby="board-heading">
 <div class="section-head"><h2 id="board-heading">Your bingo card</h2><span class="count" id="boardCount"></span></div>
 <div id="board" class="board" style="--size:2" aria-label="Bingo card"></div>
+<div class="empty-board" id="emptyBoard" hidden><h3>Add your squares to start</h3><p id="emptyDescription">Add at least four phrases to play a 2×2 card.</p><button class="action primary" type="button" id="emptyEdit">Add squares</button></div>
 <div class="status" id="status" role="status" aria-live="polite"><div class="status-icon" id="statusIcon" aria-hidden="true">◎</div><div><strong id="statusTitle">Ready to play</strong><small id="statusText">Tap a square when you spot that scenario.</small></div><button type="button" class="undo" id="undoAction" hidden>Undo</button></div>
 </section>
 <aside class="side" aria-label="Game controls">
@@ -36,7 +38,7 @@ dialog{padding:0;background:var(--panel);color:var(--ink);border:1px solid #4956
 <section class="panel pool-panel"><h2>Scenario pool</h2><div class="pool-row"><span>Unique phrases</span><strong id="poolCount">4</strong></div><p class="hint" id="poolHint"></p><button class="action" id="editPool"><span class="symbol" aria-hidden="true">＋</span> Edit squares</button></section>
 </aside></div>
 </main>
-<footer class="foot">Made for watching dashcam footage, not for playing while driving. <span>Drive safe.</span></footer>
+<footer class="foot">Made for watching compilations, not for playing while driving. <span>Drive safe.</span></footer>
 </div>
 <dialog id="editor" aria-labelledby="editor-title"><form class="dialog-inner" id="editorForm"><div class="dialog-header"><h2 id="editor-title">Edit your squares</h2><button type="button" class="close" id="closeEditor" aria-label="Close">×</button></div><p>Add one scenario per line. Duplicate and blank lines are ignored. Your phrases stay on this device.</p><label class="screen-reader" for="poolInput">Bingo scenarios, one per line</label><textarea id="poolInput" spellcheck="true" maxlength="100000" rows="9"></textarea><div class="editor-info"><strong id="editorCount"></strong><span id="editorGoal"></span></div><p class="small" id="editorMessage">Saving a changed pool starts a new card.</p><div class="dialog-actions"><button type="button" class="action" id="cancelEditor">Cancel</button><button type="submit" class="action primary" id="saveEditor">Save squares</button></div></form></dialog>
 <script>
@@ -72,25 +74,153 @@ const DEFAULT_SCENARIOS = [
   "Bad semi truck driver",
   "Cyclist in the way"
 ];
-const KEY='dashcam-bingo-state-v1', FREE=null;
+// Customer States has its own user-authored scenario pool.
+const DEFAULT_CUSTOMER_SCENARIOS = [];
+const MODES = {
+  dashcam:{title:'Dashcam Bingo',heading:'DASHCAM',description:'Watch the clips. Spot the chaos. Mark your squares.',key:'dashcam-bingo-state-v1',defaults:DEFAULT_SCENARIOS},
+  customer:{title:'Customer States Bingo',heading:'CUSTOMER STATES',description:'Watch mechanic compilations. Spot the problems. Mark your squares.',key:'customer-states-bingo-state-v1',defaults:DEFAULT_CUSTOMER_SCENARIOS}
+};
+const ACTIVE_KEY='bingo-active-mode-v1', FREE=null;
 const required=n=>n*n-(n%2===1?1:0);
 const unique=arr=>{const seen=new Set();return arr.filter(x=>typeof x==='string').map(s=>s.trim()).filter(s=>{const k=s.toLocaleLowerCase();if(!s||seen.has(k))return false;seen.add(k);return true;});};
 function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function createCard(pool,size){if(pool.length<required(size))throw Error('Not enough unique scenarios');const card=shuffle(pool).slice(0,required(size));if(size%2===1)card.splice(Math.floor(size*size/2),0,FREE);return card;}
-function winningLines(size,marked){const lines=[];for(let i=0;i<size;i++){lines.push(Array.from({length:size},(_,j)=>i*size+j));lines.push(Array.from({length:size},(_,j)=>j*size+i));}lines.push(Array.from({length:size},(_,i)=>i*size+i),Array.from({length:size},(_,i)=>i*size+size-1-i));return lines.filter(line=>line.every(i=>marked.has(i)));}
-function largestSize(pool){return [5,4,3,2].find(n=>pool.length>=required(n));}
-function fresh(pool,size){return {pool,size,card:createCard(pool,size),marked:[],knownDefaults:DEFAULT_SCENARIOS.slice()};}
-function mergeNewDefaults(pool,knownDefaults){const known=new Set(unique(Array.isArray(knownDefaults)?knownDefaults:DEFAULT_SCENARIOS.slice(0,4)).map(s=>s.toLocaleLowerCase()));return unique([...pool,...DEFAULT_SCENARIOS.filter(s=>!known.has(s.toLocaleLowerCase()))]);}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.pool)&&[2,3,4,5].includes(s.size)&&Array.isArray(s.card)&&Array.isArray(s.marked)){const pool=unique(s.pool);const size=s.size;const card=s.card;const actual=card.filter(p=>p!==FREE);const validCenter=size%2===1?card[Math.floor(size*size/2)]===FREE:!card.includes(FREE);if(pool.length>=required(size)&&card.length===size*size&&actual.length===required(size)&&unique(actual).length===actual.length&&actual.every(p=>pool.includes(p))&&validCenter)return {pool:mergeNewDefaults(pool,s.knownDefaults),size,card,marked:[...new Set(s.marked.filter(i=>Number.isInteger(i)&&i>=0&&i<card.length&&card[i]!==FREE))],knownDefaults:DEFAULT_SCENARIOS.slice()};}}catch{}return fresh(DEFAULT_SCENARIOS.slice(),largestSize(DEFAULT_SCENARIOS));}
-let state=load();
-let previousState=null,actionMessage="";
+function winningLines(size,marked){if(!size)return [];const lines=[];for(let i=0;i<size;i++){lines.push(Array.from({length:size},(_,j)=>i*size+j));lines.push(Array.from({length:size},(_,j)=>j*size+i));}lines.push(Array.from({length:size},(_,i)=>i*size+i),Array.from({length:size},(_,i)=>i*size+size-1-i));return lines.filter(line=>line.every(i=>marked.has(i)));}
+function largestSize(pool){return [5,4,3,2].find(n=>pool.length>=required(n))??null;}
+function fresh(pool,size,mode){const playable=Boolean(size);return {pool,size:playable?size:null,card:playable?createCard(pool,size):[],marked:[],knownDefaults:MODES[mode].defaults.slice()};}
+function mergeNewDefaults(pool,knownDefaults,mode){const defaults=MODES[mode].defaults;const fallback=mode==='dashcam'?defaults.slice(0,4):[];const known=new Set(unique(Array.isArray(knownDefaults)?knownDefaults:fallback).map(s=>s.toLocaleLowerCase()));return unique([...pool,...defaults.filter(s=>!known.has(s.toLocaleLowerCase()))]);}
+function loadMode(mode){
+  const defaults=MODES[mode].defaults;
+  try{
+    const s=JSON.parse(localStorage.getItem(MODES[mode].key));
+    if(s&&Array.isArray(s.pool)&&Array.isArray(s.card)&&Array.isArray(s.marked)){
+      const pool=unique(s.pool),merged=mergeNewDefaults(pool,s.knownDefaults,mode),size=s.size,card=s.card;
+      if(size===null&&pool.length<4&&card.length===0)return fresh(merged,largestSize(merged),mode);
+      if([2,3,4,5].includes(size)){
+        const actual=card.filter(p=>p!==FREE);
+        const validCenter=size%2===1?card[Math.floor(size*size/2)]===FREE:!card.includes(FREE);
+        if(pool.length>=required(size)&&card.length===size*size&&actual.length===required(size)&&unique(actual).length===actual.length&&actual.every(p=>pool.includes(p))&&validCenter){
+          return {pool:merged,size,card,marked:[...new Set(s.marked.filter(i=>Number.isInteger(i)&&i>=0&&i<card.length&&card[i]!==FREE))],knownDefaults:defaults.slice()};
+        }
+      }
+    }
+  }catch{}
+  return fresh(defaults.slice(),largestSize(defaults),mode);
+}
+function loadActive(){try{const mode=localStorage.getItem(ACTIVE_KEY);if(mode==='dashcam'||mode==='customer')return mode;}catch{}return 'dashcam';}
+let activeMode=loadActive();
+const modeStates={dashcam:loadMode('dashcam'),customer:loadMode('customer')};
+const modeUndo={dashcam:null,customer:null};
+const modeMessages={dashcam:'',customer:''};
+let state=modeStates[activeMode],previousState=null,actionMessage='';
 const $=id=>document.getElementById(id);
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{/* Gameplay remains functional if storage is unavailable. */}}
-function markSet(){const set=new Set(state.marked);if(state.size%2===1)set.add(Math.floor(state.card.length/2));return set;}
-function renderBoard(){const board=$('board');board.style.setProperty('--size',state.size);board.replaceChildren();state.card.forEach((phrase,i)=>{const b=document.createElement('button');b.type='button';b.className='tile';b.dataset.size=state.size;b.dataset.index=i;b.textContent=phrase===FREE?'FREE SPACE':phrase;if(phrase===FREE){b.classList.add('free');b.disabled=true;b.setAttribute('aria-label','Free space, automatically marked');}else{b.addEventListener('click',()=>{const ix=state.marked.indexOf(i);if(ix===-1)state.marked.push(i);else state.marked.splice(ix,1);previousState=null;actionMessage='';save();renderProgress();});}board.append(b);});$('boardCount').textContent=state.size+' × '+state.size+' card';}
-function renderProgress(){const set=markSet(),lines=winningLines(state.size,set),winners=new Set(lines.flat()),marked=state.marked.length,total=required(state.size);[...$('board').children].forEach((b,i)=>{b.classList.toggle('marked',set.has(i));b.classList.toggle('winning',winners.has(i));b.setAttribute('aria-pressed',String(set.has(i)));});$('markedCount').textContent=marked+'/'+total;$('bingoCount').textContent=lines.length;$('progressBar').setAttribute('aria-valuemax',total);$('progressBar').setAttribute('aria-valuenow',marked);$('progressFill').style.width=(marked/total*100)+'%';$('status').classList.toggle('win',lines.length>0);$('statusIcon').classList.toggle('win',lines.length>0);$('statusIcon').textContent=lines.length?'✓':'◎';$('statusTitle').textContent=marked===total?'BLACKOUT!':lines.length?'BINGO!':marked?'Keep watching':'Ready to play';$('statusText').textContent=lines.length?lines.length+' completed '+(lines.length===1?'line':'lines')+(marked===total?' · Every square marked.':' · Keep going for more!'):state.size+' in a row, column or diagonal wins.';$('clearMarks').disabled=marked===0;$('undoAction').hidden=previousState===null;if(actionMessage&&!lines.length)$('statusText').textContent=actionMessage;}
-function renderControls(){const sizes=$('sizes');sizes.replaceChildren();for(const n of [2,3,4,5]){const b=document.createElement('button');b.type='button';b.className='size-btn';b.textContent=n+'×'+n;b.disabled=state.pool.length<required(n);b.setAttribute('aria-pressed',String(state.size===n));b.title=b.disabled?'Add '+(required(n)-state.pool.length)+' more unique phrases to unlock':n+' × '+n+' board';b.addEventListener('click',()=>{if(n!==state.size)applyGame(fresh(state.pool,n),'Board size changed.');});sizes.append(b);}const next=[2,3,4,5].find(n=>state.pool.length<required(n));$('sizeHint').textContent=next?'Add '+(required(next)-state.pool.length)+' more '+((required(next)-state.pool.length)===1?'phrase':'phrases')+' to unlock '+next+'×'+next+'.':'All board sizes unlocked.';$('poolCount').textContent=state.pool.length;$('poolHint').textContent=state.pool.length<24?(24-state.pool.length)+' more for classic 5×5 bingo with a free space.':'Your pool is ready for classic 5×5 bingo.';}
-function render(){renderBoard();renderControls();renderProgress();}
+function save(){
+  modeStates[activeMode]=state;
+  modeUndo[activeMode]=previousState;
+  modeMessages[activeMode]=actionMessage;
+  try{localStorage.setItem(MODES[activeMode].key,JSON.stringify(state));localStorage.setItem(ACTIVE_KEY,activeMode);}catch{/* Both modes remain playable in memory. */}
+}
+function markSet(){const set=new Set(state.marked);if(state.size&&state.size%2===1)set.add(Math.floor(state.card.length/2));return set;}
+function renderMode(){
+  const mode=MODES[activeMode];
+  document.title=mode.title;
+  $('brandName').textContent=mode.title.toUpperCase();
+  $('heroMode').textContent=mode.heading;
+  $('heroDescription').textContent=mode.description;
+  $('dashcamMode').setAttribute('aria-pressed',String(activeMode==='dashcam'));
+  $('customerMode').setAttribute('aria-pressed',String(activeMode==='customer'));
+  $('editor-title').textContent=mode.title+' squares';
+}
+function renderBoard(){
+  const board=$('board'),playable=Boolean(state.size);
+  board.hidden=!playable;
+  $('emptyBoard').hidden=playable;
+  board.replaceChildren();
+  if(!playable){
+    $('boardCount').textContent='No card yet';
+    const missing=Math.max(0,4-state.pool.length);
+    $('emptyDescription').textContent=state.pool.length
+      ?'Add '+missing+' more '+(missing===1?'phrase':'phrases')+' to unlock a 2×2 card.'
+      :'Add at least four scenarios you want to spot in '+(activeMode==='customer'?'mechanic':'dashcam')+' compilations.';
+    return;
+  }
+  board.style.setProperty('--size',state.size);
+  state.card.forEach((phrase,i)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='tile';
+    b.dataset.size=state.size;
+    b.dataset.index=i;
+    b.textContent=phrase===FREE?'FREE SPACE':phrase;
+    if(phrase===FREE){
+      b.classList.add('free');
+      b.disabled=true;
+      b.setAttribute('aria-label','Free space, automatically marked');
+    }else{
+      b.addEventListener('click',()=>{
+        const ix=state.marked.indexOf(i);
+        if(ix===-1)state.marked.push(i);else state.marked.splice(ix,1);
+        previousState=null;
+        actionMessage='';
+        save();
+        renderProgress();
+      });
+    }
+    board.append(b);
+  });
+  $('boardCount').textContent=state.size+' × '+state.size+' card';
+}
+function renderProgress(){
+  const set=markSet(),lines=winningLines(state.size,set),winners=new Set(lines.flat()),marked=state.marked.length,total=state.size?required(state.size):0;
+  [...$('board').children].forEach((b,i)=>{
+    b.classList.toggle('marked',set.has(i));
+    b.classList.toggle('winning',winners.has(i));
+    b.setAttribute('aria-pressed',String(set.has(i)));
+  });
+  $('markedCount').textContent=total?marked+'/'+total:'—';
+  $('bingoCount').textContent=lines.length;
+  $('progressBar').hidden=!state.size;
+  $('progressBar').setAttribute('aria-valuemax',total||4);
+  $('progressBar').setAttribute('aria-valuenow',marked);
+  $('progressFill').style.width=(total?marked/total*100:0)+'%';
+  $('status').classList.toggle('win',lines.length>0);
+  $('statusIcon').classList.toggle('win',lines.length>0);
+  $('statusIcon').textContent=lines.length?'✓':'◎';
+  $('statusTitle').textContent=!state.size?'Add squares to start':marked===total?'BLACKOUT!':lines.length?'BINGO!':marked?'Keep watching':'Ready to play';
+  $('statusText').textContent=!state.size?'Your game and phrases are saved separately in each mode.':lines.length?lines.length+' completed '+(lines.length===1?'line':'lines')+(marked===total?' · Every square marked.':' · Keep going for more!'):state.size+' in a row, column or diagonal wins.';
+  $('clearMarks').disabled=marked===0;
+  $('undoAction').hidden=previousState===null;
+  if(actionMessage&&!lines.length)$('statusText').textContent=actionMessage;
+}
+function renderControls(){
+  const sizes=$('sizes');
+  sizes.replaceChildren();
+  for(const n of [2,3,4,5]){
+    const b=document.createElement('button');
+    b.type='button';b.className='size-btn';b.textContent=n+'×'+n;
+    b.disabled=state.pool.length<required(n);
+    b.setAttribute('aria-pressed',String(state.size===n));
+    b.title=b.disabled?'Add '+(required(n)-state.pool.length)+' more unique phrases to unlock':n+' × '+n+' board';
+    b.addEventListener('click',()=>{if(n!==state.size&&state.pool.length>=required(n))applyGame(fresh(state.pool,n,activeMode),'Board size changed.');});
+    sizes.append(b);
+  }
+  const next=[2,3,4,5].find(n=>state.pool.length<required(n));
+  $('sizeHint').textContent=next?'Add '+(required(next)-state.pool.length)+' more '+((required(next)-state.pool.length)===1?'phrase':'phrases')+' to unlock '+next+'×'+next+'.':'All board sizes unlocked.';
+  $('poolCount').textContent=state.pool.length;
+  $('poolHint').textContent=state.pool.length<24?(24-state.pool.length)+' more for classic 5×5 bingo with a free space.':'Your pool is ready for classic 5×5 bingo.';
+  $('newCard').disabled=!state.size;
+}
+function render(){renderMode();renderBoard();renderControls();renderProgress();}
+function switchMode(mode){
+  if(mode===activeMode)return;
+  save();
+  activeMode=mode;
+  state=modeStates[mode];
+  previousState=modeUndo[mode];
+  actionMessage=modeMessages[mode];
+  save();
+  render();
+}
 function applyGame(next,message){
   previousState=JSON.parse(JSON.stringify(state));
   state=next;
@@ -99,19 +229,18 @@ function applyGame(next,message){
   render();
 }
 function nextCard(){
-  const next=fresh(state.pool,state.size);
-  // Even if randomness returns the same arrangement, a new card looks different.
-  if(JSON.stringify(next.card)===JSON.stringify(state.card)){
+  const next=fresh(state.pool,state.size,activeMode);
+  if(state.size&&JSON.stringify(next.card)===JSON.stringify(state.card)){
     const indices=next.card.map((phrase,i)=>phrase!==FREE?i:-1).filter(i=>i>=0);
     const [a,b]=indices;
     [next.card[a],next.card[b]]=[next.card[b],next.card[a]];
   }
   return next;
 }
-$('newCard').addEventListener('click',()=>applyGame(nextCard(),'New card ready. Tap Undo to restore the previous card.'));
-$('clearMarks').addEventListener('click',()=>{
-  if(state.marked.length)applyGame({...state,marked:[]},'Marks cleared. Tap Undo to restore them.');
-});
+$('dashcamMode').addEventListener('click',()=>switchMode('dashcam'));
+$('customerMode').addEventListener('click',()=>switchMode('customer'));
+$('newCard').addEventListener('click',()=>{if(state.size)applyGame(nextCard(),'New card ready. Tap Undo to restore the previous card.');});
+$('clearMarks').addEventListener('click',()=>{if(state.marked.length)applyGame({...state,marked:[]},'Marks cleared. Tap Undo to restore them.');});
 $('undoAction').addEventListener('click',()=>{
   if(!previousState)return;
   state=previousState;
@@ -122,12 +251,37 @@ $('undoAction').addEventListener('click',()=>{
 });
 const editor=$('editor'),poolInput=$('poolInput');
 function pendingPool(){return unique(poolInput.value.split(/\r?\n/));}
-function editInfo(){const pool=pendingPool();$('editorCount').textContent=pool.length+' unique '+(pool.length===1?'phrase':'phrases');$('editorGoal').textContent=pool.length<24?(24-pool.length)+' more for 5×5':'5×5 unlocked';$('saveEditor').disabled=pool.length<4;$('editorMessage').classList.toggle('error',pool.length<4);$('editorMessage').textContent=pool.length<4?'Keep at least 4 unique phrases to play.':'Saving a changed pool starts a new card.';}
-$('editPool').addEventListener('click',()=>{poolInput.value=state.pool.join('\n');editInfo();editor.showModal();poolInput.focus();});
+function editInfo(){
+  const pool=pendingPool();
+  const invalid=activeMode==='dashcam'&&pool.length<4;
+  $('editorCount').textContent=pool.length+' unique '+(pool.length===1?'phrase':'phrases');
+  $('editorGoal').textContent=pool.length<24?(24-pool.length)+' more for 5×5':'5×5 unlocked';
+  $('saveEditor').disabled=invalid;
+  $('editorMessage').classList.toggle('error',invalid);
+  $('editorMessage').textContent=invalid?'Keep at least 4 unique phrases to play.':pool.length<4?'Save your list now and add more phrases later.':'Saving a changed pool starts a new card.';
+}
+function openEditor(){
+  poolInput.value=state.pool.join('\n');
+  editInfo();
+  editor.showModal();
+  poolInput.focus();
+}
+$('editPool').addEventListener('click',openEditor);
+$('emptyEdit').addEventListener('click',openEditor);
 poolInput.addEventListener('input',editInfo);
 $('closeEditor').addEventListener('click',()=>editor.close());
 $('cancelEditor').addEventListener('click',()=>editor.close());
-$('editorForm').addEventListener('submit',event=>{event.preventDefault();const pool=pendingPool();if(pool.length<4)return;const changed=JSON.stringify(pool)!==JSON.stringify(state.pool);if(changed){const size=pool.length>=required(state.size)?state.size:largestSize(pool);applyGame(fresh(pool,size),'Squares saved. A new card is ready.');}editor.close();});
+$('editorForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  const pool=pendingPool();
+  if(activeMode==='dashcam'&&pool.length<4)return;
+  const changed=JSON.stringify(pool)!==JSON.stringify(state.pool);
+  if(changed){
+    const size=state.size&&pool.length>=required(state.size)?state.size:largestSize(pool);
+    applyGame(fresh(pool,size,activeMode),size?'Squares saved. A new card is ready.':'Squares saved. Add more to unlock a card.');
+  }
+  editor.close();
+});
 render();
 save();
 </script>
