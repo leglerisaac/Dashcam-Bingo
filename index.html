@@ -45,7 +45,22 @@ const DEFAULT_SCENARIOS = [
   "Idiots never miss their exit",
   "Hitting gas instead of brake",
   "Not enough clearance",
-  "Oi bruv, you can't park there!"
+  "Oi bruv, you can't park there!",
+  "Nice blinker, idiot",
+  "Wrong turn lane",
+  "Wrong way",
+  "Illegal passing",
+  "Instant karma",
+  "Pulled over",
+  "I'm walkin' here!",
+  "Loss of traction",
+  "Offroading",
+  "Car wreck",
+  "Old person",
+  "Road rage",
+  "Missing tire",
+  "Sparks",
+  "Mechanical issues"
 ];
 const KEY='dashcam-bingo-state-v1', FREE=null;
 const required=n=>n*n-(n%2===1?1:0);
@@ -53,8 +68,10 @@ const unique=arr=>{const seen=new Set();return arr.filter(x=>typeof x==='string'
 function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function createCard(pool,size){if(pool.length<required(size))throw Error('Not enough unique scenarios');const card=shuffle(pool).slice(0,required(size));if(size%2===1)card.splice(Math.floor(size*size/2),0,FREE);return card;}
 function winningLines(size,marked){const lines=[];for(let i=0;i<size;i++){lines.push(Array.from({length:size},(_,j)=>i*size+j));lines.push(Array.from({length:size},(_,j)=>j*size+i));}lines.push(Array.from({length:size},(_,i)=>i*size+i),Array.from({length:size},(_,i)=>i*size+size-1-i));return lines.filter(line=>line.every(i=>marked.has(i)));}
-function fresh(pool,size){return {pool,size,card:createCard(pool,size),marked:[]};}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.pool)&&[2,3,4,5].includes(s.size)&&Array.isArray(s.card)&&Array.isArray(s.marked)){const pool=unique(s.pool);const size=s.size;const card=s.card;const actual=card.filter(p=>p!==FREE);const validCenter=size%2===1?card[Math.floor(size*size/2)]===FREE:!card.includes(FREE);if(pool.length>=required(size)&&card.length===size*size&&actual.length===required(size)&&unique(actual).length===actual.length&&actual.every(p=>pool.includes(p))&&validCenter)return {pool,size,card,marked:[...new Set(s.marked.filter(i=>Number.isInteger(i)&&i>=0&&i<card.length&&card[i]!==FREE))]};}}catch{}return fresh(DEFAULT_SCENARIOS.slice(),2);}
+function largestSize(pool){return [5,4,3,2].find(n=>pool.length>=required(n));}
+function fresh(pool,size){return {pool,size,card:createCard(pool,size),marked:[],knownDefaults:DEFAULT_SCENARIOS.slice()};}
+function mergeNewDefaults(pool,knownDefaults){const known=new Set(unique(Array.isArray(knownDefaults)?knownDefaults:DEFAULT_SCENARIOS.slice(0,4)).map(s=>s.toLocaleLowerCase()));return unique([...pool,...DEFAULT_SCENARIOS.filter(s=>!known.has(s.toLocaleLowerCase()))]);}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.pool)&&[2,3,4,5].includes(s.size)&&Array.isArray(s.card)&&Array.isArray(s.marked)){const pool=unique(s.pool);const size=s.size;const card=s.card;const actual=card.filter(p=>p!==FREE);const validCenter=size%2===1?card[Math.floor(size*size/2)]===FREE:!card.includes(FREE);if(pool.length>=required(size)&&card.length===size*size&&actual.length===required(size)&&unique(actual).length===actual.length&&actual.every(p=>pool.includes(p))&&validCenter)return {pool:mergeNewDefaults(pool,s.knownDefaults),size,card,marked:[...new Set(s.marked.filter(i=>Number.isInteger(i)&&i>=0&&i<card.length&&card[i]!==FREE))],knownDefaults:DEFAULT_SCENARIOS.slice()};}}catch{}return fresh(DEFAULT_SCENARIOS.slice(),largestSize(DEFAULT_SCENARIOS));}
 let state=load();
 const $=id=>document.getElementById(id);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{/* Gameplay remains functional if storage is unavailable. */}}
@@ -75,6 +92,7 @@ $('closeEditor').addEventListener('click',()=>editor.close());
 $('cancelEditor').addEventListener('click',()=>editor.close());
 $('editorForm').addEventListener('submit',event=>{event.preventDefault();const pool=pendingPool();if(pool.length<4)return;const changed=JSON.stringify(pool)!==JSON.stringify(state.pool);if(changed){if(!confirmNew('Save these phrases and start a new card?'))return;const size=pool.length>=required(state.size)?state.size:[5,4,3,2].find(n=>pool.length>=required(n));state=fresh(pool,size);save();render();}editor.close();});
 render();
+save();
 </script>
 </body>
 </html>
