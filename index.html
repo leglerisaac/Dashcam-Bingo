@@ -68,17 +68,71 @@ const DEFAULT_SCENARIOS = [
   "Vehicle not street legal",
   "Asleep at the wheel",
   "Texting and driving",
-  "DUI",
   "Brake checking",
   "Near miss",
   "Bad semi truck driver",
-  "Cyclist in the way"
+  "Cyclist in the way",
+  "20-point turn",
+  "Confused person at fault",
+  "Not your turn",
+  "Roundabout confusion",
+  "Slow driver",
+  "Unsecured cargo",
+  "Hit and run",
+  "Failed parallel parking",
+  "Doesn't know how to merge",
+  "Running a red light",
+  "Rollover",
+  "Running off the road",
+  "Pick a lane",
+  "Speedster"
 ];
-// Customer States has its own user-authored scenario pool.
-const DEFAULT_CUSTOMER_SCENARIOS = [];
+// Customer States starter tiles; users can add or remove their own.
+const DEFAULT_CUSTOMER_SCENARIOS = [
+  "Customer states: just bought it",
+  "Customer states: it only makes noise sometimes",
+  "Customer states: it was fine yesterday",
+  "Customer states: another shop just worked on it",
+  "Customer states: I did the work myself",
+  "Customer declines the repair",
+  "Check engine light ignored",
+  "Metal-on-metal brakes",
+  "Brake rotor worn through",
+  "Brake pads installed backwards",
+  "Seized brake caliper",
+  "Missing lug nuts",
+  "Wheel bearing has left the chat",
+  "Ball joint about to separate",
+  "Broken suspension spring",
+  "Leaking strut",
+  "Frame rusted through",
+  "Tire cords showing",
+  "Tire sidewall bulge",
+  "Mismatched tires",
+  "Oil? What oil?",
+  "Sludge instead of oil",
+  "Metal glitter in the oil",
+  "Forbidden coolant milkshake",
+  "Coolant leak",
+  "Wrong fluid in reservoir",
+  "Rod through the block",
+  "Timing chain rattle",
+  "Broken engine mount",
+  "Exhaust held up by wire",
+  "Zip-tie repair",
+  "Duct-tape repair",
+  "DIY wiring nightmare",
+  "Rodent damage",
+  "Air filter packed with debris",
+  "Missing catalytic converter",
+  "Stripped drain plug",
+  "Wrong part installed",
+  "Spark plug ejected",
+  "Broken belt"
+];
 const MODES = {
-  dashcam:{title:'Dashcam Bingo',heading:'DASHCAM',description:'Watch the clips. Spot the chaos. Mark your squares.',key:'dashcam-bingo-state-v1',defaults:DEFAULT_SCENARIOS},
-  customer:{title:'Customer States Bingo',heading:'CUSTOMER STATES',description:'Watch mechanic compilations. Spot the problems. Mark your squares.',key:'customer-states-bingo-state-v1',defaults:DEFAULT_CUSTOMER_SCENARIOS}
+  dashcam:{title:'Dashcam Bingo',heading:'DASHCAM',description:'Watch the clips. Spot the chaos. Mark your squares.',key:'dashcam-bingo-state-v1',defaults:DEFAULT_SCENARIOS,retired:['DUI']},
+  customer:{title:'Customer States Bingo',heading:'CUSTOMER STATES',description:'Watch mechanic compilations. Spot the problems. Mark your squares.',key:'customer-states-bingo-state-v1',defaults:DEFAULT_CUSTOMER_SCENARIOS,retired:[]}
 };
 const ACTIVE_KEY='bingo-active-mode-v1', FREE=null;
 const required=n=>n*n-(n%2===1?1:0);
@@ -87,20 +141,36 @@ function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=
 function createCard(pool,size){if(pool.length<required(size))throw Error('Not enough unique scenarios');const card=shuffle(pool).slice(0,required(size));if(size%2===1)card.splice(Math.floor(size*size/2),0,FREE);return card;}
 function winningLines(size,marked){if(!size)return [];const lines=[];for(let i=0;i<size;i++){lines.push(Array.from({length:size},(_,j)=>i*size+j));lines.push(Array.from({length:size},(_,j)=>j*size+i));}lines.push(Array.from({length:size},(_,i)=>i*size+i),Array.from({length:size},(_,i)=>i*size+size-1-i));return lines.filter(line=>line.every(i=>marked.has(i)));}
 function largestSize(pool){return [5,4,3,2].find(n=>pool.length>=required(n))??null;}
-function fresh(pool,size,mode){const playable=Boolean(size);return {pool,size:playable?size:null,card:playable?createCard(pool,size):[],marked:[],knownDefaults:MODES[mode].defaults.slice()};}
-function mergeNewDefaults(pool,knownDefaults,mode){const defaults=MODES[mode].defaults;const fallback=mode==='dashcam'?defaults.slice(0,4):[];const known=new Set(unique(Array.isArray(knownDefaults)?knownDefaults:fallback).map(s=>s.toLocaleLowerCase()));return unique([...pool,...defaults.filter(s=>!known.has(s.toLocaleLowerCase()))]);}
+function fresh(pool,size,mode){const playable=Boolean(size);return {pool,size:playable?size:null,card:playable?createCard(pool,size):[],marked:[],knownDefaults:MODES[mode].defaults.slice(),knownRetirements:MODES[mode].retired.slice()};}
+function mergeNewDefaults(pool,knownDefaults,knownRetirements,mode){
+  const {defaults,retired}=MODES[mode];
+  const fallback=mode==='dashcam'?defaults.slice(0,4):[];
+  const known=new Set(unique(Array.isArray(knownDefaults)?knownDefaults:fallback).map(s=>s.toLocaleLowerCase()));
+  const processed=new Set(unique(Array.isArray(knownRetirements)?knownRetirements:[]).map(s=>s.toLocaleLowerCase()));
+  const remove=new Set(retired.map(s=>s.toLocaleLowerCase()).filter(s=>!processed.has(s)));
+  return unique([...pool.filter(s=>!remove.has(s.toLocaleLowerCase())),...defaults.filter(s=>!known.has(s.toLocaleLowerCase()))]);
+}
 function loadMode(mode){
   const defaults=MODES[mode].defaults;
   try{
     const s=JSON.parse(localStorage.getItem(MODES[mode].key));
     if(s&&Array.isArray(s.pool)&&Array.isArray(s.card)&&Array.isArray(s.marked)){
-      const pool=unique(s.pool),merged=mergeNewDefaults(pool,s.knownDefaults,mode),size=s.size,card=s.card;
+      const pool=unique(s.pool),merged=mergeNewDefaults(pool,s.knownDefaults,s.knownRetirements,mode),size=s.size,card=s.card;
       if(size===null&&pool.length<4&&card.length===0)return fresh(merged,largestSize(merged),mode);
       if([2,3,4,5].includes(size)){
         const actual=card.filter(p=>p!==FREE);
         const validCenter=size%2===1?card[Math.floor(size*size/2)]===FREE:!card.includes(FREE);
         if(pool.length>=required(size)&&card.length===size*size&&actual.length===required(size)&&unique(actual).length===actual.length&&actual.every(p=>pool.includes(p))&&validCenter){
-          return {pool:merged,size,card,marked:[...new Set(s.marked.filter(i=>Number.isInteger(i)&&i>=0&&i<card.length&&card[i]!==FREE))],knownDefaults:defaults.slice()};
+          if(merged.length<required(size))return fresh(merged,largestSize(merged),mode);
+          // Replace only retired squares, maintaining the arrangement and marks of all others.
+          const kept=new Set(card.filter(p=>p!==FREE&&merged.includes(p)));
+          const available=shuffle(merged.filter(p=>!kept.has(p)));
+          const changed=new Set();
+          const repaired=card.map((p,i)=>{
+            if(p!==FREE&&!merged.includes(p)){changed.add(i);return available.pop();}
+            return p;
+          });
+          return {pool:merged,size,card:repaired,marked:[...new Set(s.marked.filter(i=>Number.isInteger(i)&&i>=0&&i<card.length&&card[i]!==FREE&&!changed.has(i)))],knownDefaults:defaults.slice(),knownRetirements:MODES[mode].retired.slice()};
         }
       }
     }
