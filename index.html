@@ -130,8 +130,17 @@ const DEFAULT_CUSTOMER_SCENARIOS = [
   "Spark plug ejected",
   "Broken belt"
 ];
-// Bodycam starts with a blank, user-editable pool.
-const DEFAULT_BODYCAM_SCENARIOS = [];
+// Bodycam starter tiles; users can add or remove their own.
+const DEFAULT_BODYCAM_SCENARIOS = [
+  "Am I being detained?",
+  "I know my rights!",
+  "I'm not resisting!",
+  "That's not mine!",
+  "Can I speak to your supervisor?",
+  "Changes their story",
+  "Backup arrives",
+  "Miranda rights read"
+];
 const MODES = {
   dashcam:{title:'Dashcam Bingo',heading:'DASHCAM',description:'Watch the clips. Spot the chaos. Mark your squares.',key:'dashcam-bingo-state-v1',defaults:DEFAULT_SCENARIOS,retired:['DUI'],clips:'dashcam'},
   customer:{title:'Customer States Bingo',heading:'CUSTOMER STATES',description:'Watch mechanic compilations. Spot the problems. Mark your squares.',key:'customer-states-bingo-state-v1',defaults:DEFAULT_CUSTOMER_SCENARIOS,retired:[],clips:'mechanic'},
