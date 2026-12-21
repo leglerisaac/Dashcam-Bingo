@@ -8,10 +8,10 @@ Tap a square when you see that scenario. Complete any full row, column, or diago
 New Card shuffles the pool; Reset Marks clears the same card. Your pool and current card are stored locally in your browser.
 
 ## Game modes
-Switch between **Dashcam Bingo**, **Customer States Bingo**, and **Bodycam Bingo**. Each mode keeps its own phrases, card, and progress in the browser. Customer States starts with 40 editable mechanic-compilation scenarios. Bodycam starts with a blank phrase pool; add at least four scenarios for a 2×2 card, or save a partial list and add to it later.
+Switch between **Dashcam Bingo**, **Customer States Bingo**, and **Bodycam Bingo**. Each mode keeps its own phrases, card, and progress in the browser. Customer States starts with 40 editable mechanic-compilation scenarios. Bodycam starts with eight editable scenarios, enough for a 3×3 card with a free center.
 
 ## Scenario pool
-The Dashcam pool contains Isaac's 42 phrases. Customer States has 40 starter phrases. Bodycam unlocks classic 5×5 bingo after 24 phrases are added. All modes support a free center space on odd-sized cards.
+The Dashcam pool contains Isaac's 42 phrases. Customer States has 40 starter phrases. Bodycam has 8 starter phrases and unlocks classic 5×5 bingo once the pool reaches 24 phrases. All modes support a free center space on odd-sized cards.
 Use **Edit squares** inside the game to add your own unique scenarios, one per line.
 - 2×2: 4 phrases
 - 3×3: 8 phrases and a free center
