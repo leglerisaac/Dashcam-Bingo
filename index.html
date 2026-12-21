@@ -13,7 +13,7 @@
 .hero{padding:38px 0 26px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}.eyebrow{color:var(--yellow);font-weight:750;font-size:.8rem;letter-spacing:.14em;margin:0 0 9px;text-transform:uppercase}.hero h1{font-size:clamp(2.9rem,6vw,4.7rem);letter-spacing:-.075em;line-height:.92;margin:0;font-weight:900}.hero h1 span{color:var(--yellow)}.hero p{color:var(--muted);margin:15px 0 0;line-height:1.5}.layout{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:20px;align-items:start}.game{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:21px;min-width:0;box-shadow:0 16px 40px #0002}.section-head{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:16px}.section-head h2{font-size:1.1rem;margin:0;letter-spacing:-.025em}.count{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.board{display:grid;gap:8px;grid-template-columns:repeat(var(--size),minmax(0,1fr));}.tile{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:0;background:linear-gradient(150deg,#262f35 0,#20282d 82%);color:var(--ink);border:1px solid #415058;border-radius:12px;padding:14px 11px;aspect-ratio:1.12;line-height:1.25;font-weight:730;font-size:clamp(.9rem,1.6vw,1.16rem);overflow-wrap:anywhere;transition:background .15s,border-color .15s,box-shadow .15s;color:var(--ink)}.tile[data-size="2"]{font-size:clamp(1.16rem,3vw,1.95rem);aspect-ratio:1.6;border-radius:14px;padding:24px;letter-spacing:-.035em}.tile[data-size="3"]{font-size:clamp(1rem,2.2vw,1.4rem)}.tile[data-size="5"]{font-size:clamp(.84rem,1.2vw,.98rem);aspect-ratio:.96;padding:12px 7px}.tile[data-size="4"]{font-size:clamp(.86rem,1.4vw,1.08rem)}.tile:not(.free):hover{border-color:var(--yellow);box-shadow:0 0 0 1px #f5c84233}.tile:before{content:"";position:absolute;top:8px;left:8px;width:9px;height:9px;border-top:1px solid #6b7b84;border-left:1px solid #6b7b84;border-top-left-radius:3px}.tile:after{content:"";position:absolute;bottom:8px;right:8px;width:9px;height:9px;border-bottom:1px solid #6b7b84;border-right:1px solid #6b7b84;border-bottom-right-radius:3px}.tile.marked{background:var(--yellow);border-color:var(--yellow);color:#18180e;box-shadow:inset 0 -3px 0 #a78932}.tile.marked:before{content:"✓";width:19px;height:19px;color:#24210f;border:0;line-height:1;font-weight:900;font-size:1.15rem}.tile.marked:after{border-color:#66561b}.tile.winning{background:var(--green);border-color:var(--green);color:#11241c;box-shadow:inset 0 -3px 0 #4a936d}.tile.free{cursor:default}.tile.free.marked{background:#3a3220;color:var(--yellow);border:1px dashed #b49a44;box-shadow:none}.tile.free.marked.winning{background:var(--green);color:#11241c;border:1px solid var(--green)}.tile.free:before{content:"★";color:inherit}.status{min-height:70px;display:flex;align-items:center;gap:13px;padding:15px 0 0}.status-icon{width:30px;height:30px;border-radius:50%;background:#293239;color:var(--muted);display:grid;place-items:center;font-weight:800;flex-shrink:0}.status-icon.win{background:#8de3b125;color:var(--green)}.status strong{display:block;font-size:.97rem}.status small{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}.status.win strong{color:var(--green)}.status .undo{margin-left:auto;flex-shrink:0;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--yellow);padding:9px 12px;font-weight:750;font-size:.85rem}.status .undo:hover{border-color:var(--yellow)}.side{display:flex;flex-direction:column;gap:15px}.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:19px}.panel h2{font-size:1.08rem;letter-spacing:-.02em;margin:0 0 17px}.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:7px 0 10px}.size-btn{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:8px;font-weight:750;padding:10px 3px;font-size:.82rem;position:relative}.size-btn[aria-pressed="true"]{background:var(--yellow-d);border-color:var(--yellow);color:var(--yellow)}.size-btn:disabled{opacity:.35}.size-btn:not(:disabled):hover{color:var(--ink);border-color:var(--yellow)}.field-label{font-size:.85rem;font-weight:660;color:var(--muted)}.hint{font-size:.82rem;line-height:1.45;color:var(--muted);margin:0 0 17px}.actions{display:grid;gap:8px}.action{border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:12px 14px;font-size:.94rem;font-weight:750;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:45px}.action.primary{background:var(--yellow);color:#18180e;border-color:var(--yellow)}.action:hover{filter:brightness(1.12)}.action:disabled{opacity:.4;filter:none}.action .symbol{font-size:1.12rem;line-height:1}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 0 15px}.metric{padding:12px;border:1px solid var(--line);background:#11171b;border-radius:10px}.metric b{display:block;font-size:1.8rem;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.06em}.metric span{color:var(--muted);font-size:.77rem}.bar{height:8px;border-radius:6px;background:#323e44;overflow:hidden}.bar span{display:block;height:100%;border-radius:6px;background:var(--yellow);width:0;transition:width .2s}.pool-row{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:.9rem}.pool-row strong{font-size:1.15rem;font-variant-numeric:tabular-nums}.pool-panel .hint{margin:0 0 14px}.pool-panel .action{width:100%}.foot{color:var(--muted);font-size:.82rem;text-align:center;line-height:1.5;margin-top:28px}.foot span{color:var(--yellow)}
 dialog{padding:0;background:var(--panel);color:var(--ink);border:1px solid #49565d;border-radius:20px;width:min(520px,calc(100% - 28px));box-shadow:0 24px 80px #0009;max-height:90vh;overflow:auto}dialog::backdrop{background:#05080bc9;backdrop-filter:blur(4px)}.dialog-inner{padding:23px}.dialog-header{display:flex;justify-content:space-between;align-items:center;gap:20px}.dialog-header h2{font-size:1.45rem;letter-spacing:-.04em;margin:0}.close{border:1px solid var(--line);color:var(--ink);background:var(--panel2);height:36px;width:36px;border-radius:8px;font-size:1.5rem;line-height:1}.dialog-inner p{font-size:.93rem;color:var(--muted);line-height:1.45}.dialog-inner textarea{width:100%;min-height:232px;resize:vertical;padding:14px;border:1px solid #4a5a63;border-radius:10px;background:#10171b;color:var(--ink);font-size:1rem;line-height:1.65}.editor-info{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 20px;font-size:.84rem;color:var(--muted)}.editor-info strong{color:var(--yellow)}.dialog-actions{display:flex;gap:8px;justify-content:flex-end}.dialog-actions .primary{flex:1}.error{color:#ffb09d!important}.small{font-size:.82rem!important}.screen-reader{position:absolute;height:1px;width:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 @media(max-width:790px){.shell{padding:0 18px 24px}.layout{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.control-panel{grid-row:span 2}.hero{padding-top:30px}.tile[data-size="2"]{aspect-ratio:1.7}.tile[data-size="5"]{aspect-ratio:.95}}
-@media(max-width:470px){.mode-switch{display:grid;grid-template-columns:1fr 1fr;width:100%;margin:16px 0 0}.mode-switch button{font-size:.82rem;padding:10px 6px}.empty-board{min-height:250px}.shell{padding:0 12px 20px}.topbar{height:66px}.camera{width:38px;height:30px}.brand{gap:9px}.brand-name{font-size:1.05rem}.rec{font-size:.7rem}.hero{padding:25px 2px 20px}.hero h1{font-size:3.25rem}.hero p{font-size:.93rem;margin-top:11px}.game{padding:11px;border-radius:14px}.section-head{padding:3px 2px;margin-bottom:10px}.board{gap:5px}.tile{border-radius:8px}.tile[data-size="2"]{aspect-ratio:1.13;padding:16px;font-size:1.25rem}.tile[data-size="3"]{aspect-ratio:.92;font-size:.96rem;padding:10px 7px}.tile[data-size="4"],.tile[data-size="5"]{aspect-ratio:auto;min-height:111px;font-size:.84rem;padding:15px 4px}.tile:before{top:5px;left:5px;width:6px;height:6px}.tile:after{bottom:5px;right:5px;width:6px;height:6px}.tile.marked:before{font-size:.9rem}.status{padding:10px 2px 2px;min-height:61px}.panel{padding:15px;border-radius:14px}.side{display:flex;gap:10px}.layout{gap:12px}.panel h2{margin-bottom:12px}.actions{grid-template-columns:1fr 1fr}.stats{padding-bottom:12px}.foot{margin-top:20px}.dialog-inner{padding:18px}}
+@media(max-width:470px){.mode-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:16px 0 0}.mode-switch button{font-size:.82rem;padding:10px 6px}.empty-board{min-height:250px}.shell{padding:0 12px 20px}.topbar{height:66px}.camera{width:38px;height:30px}.brand{gap:9px}.brand-name{font-size:1.05rem}.rec{font-size:.7rem}.hero{padding:25px 2px 20px}.hero h1{font-size:3.25rem}.hero p{font-size:.93rem;margin-top:11px}.game{padding:11px;border-radius:14px}.section-head{padding:3px 2px;margin-bottom:10px}.board{gap:5px}.tile{border-radius:8px}.tile[data-size="2"]{aspect-ratio:1.13;padding:16px;font-size:1.25rem}.tile[data-size="3"]{aspect-ratio:.92;font-size:.96rem;padding:10px 7px}.tile[data-size="4"],.tile[data-size="5"]{aspect-ratio:auto;min-height:111px;font-size:.84rem;padding:15px 4px}.tile:before{top:5px;left:5px;width:6px;height:6px}.tile:after{bottom:5px;right:5px;width:6px;height:6px}.tile.marked:before{font-size:.9rem}.status{padding:10px 2px 2px;min-height:61px}.panel{padding:15px;border-radius:14px}.side{display:flex;gap:10px}.layout{gap:12px}.panel h2{margin-bottom:12px}.actions{grid-template-columns:1fr 1fr}.stats{padding-bottom:12px}.foot{margin-top:20px}.dialog-inner{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media print{html{color-scheme:light}body{background:#fff!important;color:#000}.shell{padding:0}.topbar,.side,.foot,.roadline,.mode-switch,.status{display:none}.layout{display:block}.game{border:0;box-shadow:none;background:#fff}.hero{padding:8px 0}.eyebrow,.hero p{display:none}.hero h1,.hero h1 span{color:#000;font-size:2.5rem}.tile,.tile.marked,.tile.winning,.tile.free.marked{color:#000;background:#fff;border:1px solid #000;box-shadow:none}.tile.marked:before{color:#000}.tile:before,.tile:after{display:none}}
 </style>
@@ -23,7 +23,7 @@ dialog{padding:0;background:var(--panel);color:var(--ink);border:1px solid #4956
 <header class="topbar"><div class="brand"><span class="camera" aria-hidden="true"></span><span class="brand-name" id="brandName">DASHCAM BINGO</span></div><div class="rec" aria-label="Dashcam viewing mode"><span class="rec-dot" aria-hidden="true"></span> WATCH MODE</div></header>
 <div class="roadline" aria-hidden="true"></div>
 <main>
-<div class="mode-switch" role="group" aria-label="Game mode"><button type="button" id="dashcamMode" aria-pressed="true">Dashcam Bingo</button><button type="button" id="customerMode" aria-pressed="false">Customer States Bingo</button></div>
+<div class="mode-switch" role="group" aria-label="Game mode"><button type="button" id="dashcamMode" aria-label="Dashcam Bingo" aria-pressed="true">Dashcam</button><button type="button" id="customerMode" aria-label="Customer States Bingo" aria-pressed="false">Customer States</button><button type="button" id="bodycamMode" aria-label="Bodycam Bingo" aria-pressed="false">Bodycam</button></div>
 <div class="hero"><div><h1><span id="heroMode" style="color:var(--ink)">DASHCAM</span> <span>BINGO.</span></h1><p id="heroDescription">Watch the clips. Spot the chaos. Mark your squares.</p></div></div>
 <div class="layout">
 <section class="game" aria-labelledby="board-heading">
@@ -130,9 +130,12 @@ const DEFAULT_CUSTOMER_SCENARIOS = [
   "Spark plug ejected",
   "Broken belt"
 ];
+// Bodycam starts with a blank, user-editable pool.
+const DEFAULT_BODYCAM_SCENARIOS = [];
 const MODES = {
-  dashcam:{title:'Dashcam Bingo',heading:'DASHCAM',description:'Watch the clips. Spot the chaos. Mark your squares.',key:'dashcam-bingo-state-v1',defaults:DEFAULT_SCENARIOS,retired:['DUI']},
-  customer:{title:'Customer States Bingo',heading:'CUSTOMER STATES',description:'Watch mechanic compilations. Spot the problems. Mark your squares.',key:'customer-states-bingo-state-v1',defaults:DEFAULT_CUSTOMER_SCENARIOS,retired:[]}
+  dashcam:{title:'Dashcam Bingo',heading:'DASHCAM',description:'Watch the clips. Spot the chaos. Mark your squares.',key:'dashcam-bingo-state-v1',defaults:DEFAULT_SCENARIOS,retired:['DUI'],clips:'dashcam'},
+  customer:{title:'Customer States Bingo',heading:'CUSTOMER STATES',description:'Watch mechanic compilations. Spot the problems. Mark your squares.',key:'customer-states-bingo-state-v1',defaults:DEFAULT_CUSTOMER_SCENARIOS,retired:[],clips:'mechanic'},
+  bodycam:{title:'Bodycam Bingo',heading:'BODYCAM',description:'Watch bodycam compilations. Spot the scenarios. Mark your squares.',key:'bodycam-bingo-state-v1',defaults:DEFAULT_BODYCAM_SCENARIOS,retired:[],clips:'bodycam'}
 };
 const ACTIVE_KEY='bingo-active-mode-v1', FREE=null;
 const required=n=>n*n-(n%2===1?1:0);
@@ -177,18 +180,19 @@ function loadMode(mode){
   }catch{}
   return fresh(defaults.slice(),largestSize(defaults),mode);
 }
-function loadActive(){try{const mode=localStorage.getItem(ACTIVE_KEY);if(mode==='dashcam'||mode==='customer')return mode;}catch{}return 'dashcam';}
+function loadActive(){try{const mode=localStorage.getItem(ACTIVE_KEY);if(Object.keys(MODES).includes(mode))return mode;}catch{}return 'dashcam';}
 let activeMode=loadActive();
-const modeStates={dashcam:loadMode('dashcam'),customer:loadMode('customer')};
-const modeUndo={dashcam:null,customer:null};
-const modeMessages={dashcam:'',customer:''};
+const modeKeys=Object.keys(MODES);
+const modeStates=Object.fromEntries(modeKeys.map(mode=>[mode,loadMode(mode)]));
+const modeUndo=Object.fromEntries(modeKeys.map(mode=>[mode,null]));
+const modeMessages=Object.fromEntries(modeKeys.map(mode=>[mode,'']));
 let state=modeStates[activeMode],previousState=null,actionMessage='';
 const $=id=>document.getElementById(id);
 function save(){
   modeStates[activeMode]=state;
   modeUndo[activeMode]=previousState;
   modeMessages[activeMode]=actionMessage;
-  try{localStorage.setItem(MODES[activeMode].key,JSON.stringify(state));localStorage.setItem(ACTIVE_KEY,activeMode);}catch{/* Both modes remain playable in memory. */}
+  try{localStorage.setItem(MODES[activeMode].key,JSON.stringify(state));localStorage.setItem(ACTIVE_KEY,activeMode);}catch{/* All modes remain playable in memory. */}
 }
 function markSet(){const set=new Set(state.marked);if(state.size&&state.size%2===1)set.add(Math.floor(state.card.length/2));return set;}
 function renderMode(){
@@ -197,8 +201,7 @@ function renderMode(){
   $('brandName').textContent=mode.title.toUpperCase();
   $('heroMode').textContent=mode.heading;
   $('heroDescription').textContent=mode.description;
-  $('dashcamMode').setAttribute('aria-pressed',String(activeMode==='dashcam'));
-  $('customerMode').setAttribute('aria-pressed',String(activeMode==='customer'));
+  for(const key of modeKeys)$(key+'Mode').setAttribute('aria-pressed',String(activeMode===key));
   $('editor-title').textContent=mode.title+' squares';
 }
 function renderBoard(){
@@ -211,7 +214,7 @@ function renderBoard(){
     const missing=Math.max(0,4-state.pool.length);
     $('emptyDescription').textContent=state.pool.length
       ?'Add '+missing+' more '+(missing===1?'phrase':'phrases')+' to unlock a 2×2 card.'
-      :'Add at least four scenarios you want to spot in '+(activeMode==='customer'?'mechanic':'dashcam')+' compilations.';
+      :'Add at least four scenarios you want to spot in '+MODES[activeMode].clips+' compilations.';
     return;
   }
   board.style.setProperty('--size',state.size);
@@ -307,8 +310,7 @@ function nextCard(){
   }
   return next;
 }
-$('dashcamMode').addEventListener('click',()=>switchMode('dashcam'));
-$('customerMode').addEventListener('click',()=>switchMode('customer'));
+for(const key of modeKeys)$(key+'Mode').addEventListener('click',()=>switchMode(key));
 $('newCard').addEventListener('click',()=>{if(state.size)applyGame(nextCard(),'New card ready. Tap Undo to restore the previous card.');});
 $('clearMarks').addEventListener('click',()=>{if(state.marked.length)applyGame({...state,marked:[]},'Marks cleared. Tap Undo to restore them.');});
 $('undoAction').addEventListener('click',()=>{
